@@ -5,7 +5,7 @@
 **Run AI CLIs natively on Termux without PRoot**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Eybad/ai-cli-termux/ci.yml?style=flat-square&label=ci)](https://github.com/Eybad/ai-cli-termux/actions)
-[![Build codex](https://img.shields.io/github/actions/workflow/status/Eybad/ai-cli-termux/build-codex.yml?style=flat-square&label=build-codex)](https://github.com/Eybad/ai-cli-termux/actions)
+[![Build codex](https://img.shields.io/badge/build--codex-paused-lightgrey?style=flat-square)](https://github.com/Eybad/ai-cli-termux/actions/workflows/build-codex.yml)
 [![Android](https://img.shields.io/badge/Android-10%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](https://www.android.com/)
 [![Termux](https://img.shields.io/badge/Termux-F--Droid-000000?style=flat-square&logo=terminal)](https://f-droid.org/en/packages/com.termux/)
 
@@ -80,11 +80,11 @@ Install and manage AI command-line interfaces — [OpenCode](https://github.com/
 |---|---|---|---|
 | **`opencode`** | [GitHub Releases](https://github.com/anomalyco/opencode) | SHA256 via GitHub API or `sha256.txt` pin | Glibc overlay via `opencode-runner.sh` (`NEEDS_PATCHELF=false`) |
 | **`agy`** (Antigravity CLI) | [Google Endpoint](https://antigravity.google) (JSON manifest) | SHA512 from dynamic manifest | Native Bionic on Android (`android_arm64`, `EXEC_DIRECT=true`) |
-| **`codex`** (OpenAI Codex) | [CI Distribution](https://github.com/Eybad/ai-cli-termux-dist) (Apache-2.0 upstream) | Asset SHA256 + SLSA attestation | Native Bionic (`aarch64`, `EXEC_DIRECT=true`) or musl (`x86_64`) |
+| **`codex`** (OpenAI Codex) | [CI Distribution](https://github.com/Eybad/ai-cli-termux-dist) (Apache-2.0 upstream; automated builds paused at `v0.173.0+android1`) | Asset SHA256 + SLSA attestation | Native Bionic (`aarch64`, `EXEC_DIRECT=true`) or musl (`x86_64`) |
 
 - **`opencode`**: Launches the ephemeral glibc server using `opencode-runner.sh`, preserving standard XDG filesystem paths.
 - **`agy`**: Downloads the official Android Bionic binary built by Google (`cli_android_arm64.tar.gz`), running unmodified with the system dynamic linker.
-- **`codex`**: Upstream musl assets fail on Android due to missing `/etc/resolv.conf`. The [`build-codex.yml`](.github/workflows/build-codex.yml) workflow builds native Bionic (`aarch64-linux-android`) in CI:
+- **`codex`**: Upstream musl assets fail on Android due to missing `/etc/resolv.conf`. The [`build-codex.yml`](.github/workflows/build-codex.yml) workflow builds native Bionic (`aarch64-linux-android`) in CI *(currently paused — manual `workflow_dispatch` only; last published release is `v0.173.0+android1`)*:
   - Integrates an `flock(2)` file-lock shim to resolve [rust-lang/rust#148325](https://github.com/rust-lang/rust/issues/148325).
   - Supplies full generated ctype tables for V8 compatibility.
   - Bundles the companion `codex-code-mode-host` binary for V8 code execution.
