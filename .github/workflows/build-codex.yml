@@ -60,8 +60,9 @@ on:
         description: 'Aplicar el parche Android (locks + ctype V8; tag vX.Y.Z+androidN). false = tag estándar sin parche.'
         required: false
         default: 'true'
-  schedule:
-    - cron: '17 4 * * *'   # diario 04:17 UTC
+  # Builds diarios (cron 17 4 * * *) pausados desde 2026-12-10: el generador
+  # de locks falló ante cambios del upstream tras v0.173.0+android1 y Codex no
+  # está en uso activo. Reactivar schedule al retomar y ajustar el parche.
 
 env:
   UPSTREAM_REPO: openai/codex
